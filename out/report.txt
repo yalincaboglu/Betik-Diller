@@ -1,0 +1,10 @@
+RAPOR
+------
+Geçerli kayıt sayısı: 5
+Ortalama yaş: 30.00
+
+Şehir Dağılımı:
+  - Trabzon: 2
+  - İstanbul: 1
+  - Ankara: 1
+  - İzmir: 1

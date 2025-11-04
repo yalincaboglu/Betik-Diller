@@ -1,0 +1,31 @@
+PROJE SÜREÇ RAPORU
+-----------------------
+Bu çalışmada, `people.csv` dosyasını işleyen, analiz eden ve sonuçları raporlayan modüler bir Python projesi tamamlanmıştır.
+
+Proje, 5 ana adımda gerçekleştirilmiştir:
+
+1.  VERİ OKUMA
+    `dosya_islemleri.py` modülü, `people.csv` dosyasını okuyup Python'un işleyebileceği bir formata (sözlük listesi) getirmiştir.
+
+2.  ŞEMA KONTROLÜ (DEKORATÖR)
+    `dekorator.py` içinde özel bir `@required_column` dekoratörü yazılmıştır. Bu dekoratör, `read_csv` fonksiyonunu sarmalayarak, CSV dosyasında zorunlu olan 'name', 'age', ve 'city' sütunlarının varlığını otomatik olarak kontrol eder.
+
+3.  VERİ TEMİZLEME
+    `processing.py` modülü içindeki `clean_data` fonksiyonu ile;
+    -   'age' (yaş) sütunu boş olan veya sayısal olmayan satırlar veri setinden ayıklanmıştır.
+    -   Geçerli kayıtlarda 'name' ve 'city' sütunlarındaki gereksiz boşluklar temizlenmiştir.
+
+4.  İSTATİSTİK ÜRETME
+    Temizlenmiş veri seti kullanılarak `stats` fonksiyonu ile aşağıdaki analizler yapılmıştır:
+    -   Geçerli toplam kayıt sayısı.
+    -   Kayıtların ortalama yaşı.
+    -   Şehirlere göre kişi sayısı dağılımı.
+
+5.  ÇIKTI YAZMA VE RAPORLAMA
+    `app.py` betiği tüm bu adımları sırayla çalıştırmış ve `out/` klasörü içine 3 ayrı dosya üretmiştir:
+    -   `people_clean.json`: Temizlenmiş verinin tamamı.
+    -   `stats.json`: Hesaplanmış istatistiklerin ham verisi.
+    -   `report.txt`: İstatistiklerin okunabilir formattaki özet raporu.
+
+SÜREÇTEKİ DÜZELTMELER:
+Projenin modüler yapısı nedeniyle (`src` paketi), `ImportError` (göreceli import) hataları alınmıştır. Bu hatalar, betiğin `python -m src.app` komutu ile bir modül olarak çalıştırılmasıyla giderilmiştir.
